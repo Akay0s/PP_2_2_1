@@ -27,16 +27,17 @@ public class UserDaoImp implements UserDao {
         return query.getResultList();
     }
 
-    public User findByCar(Car car) {
-        String model = car.getModel();
-        int series = car.getSeries();
-
+    @Override
+    public User findByCar(String model, int series) {
         try {
             TypedQuery<User> query = sessionFactory.getCurrentSession()
                     .createQuery("FROM User u WHERE u.car.model = :model AND u.car.series = :series", User.class)
                     .setParameter("model", model)
                     .setParameter("series", series);
-            return query.getSingleResult();
+
+            List<User> users = query.getResultList();
+            return users.isEmpty() ? null : users.get(0);
+
         } catch (Exception e) {
             e.printStackTrace();
             return null;

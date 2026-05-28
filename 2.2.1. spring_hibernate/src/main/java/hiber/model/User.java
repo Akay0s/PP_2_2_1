@@ -70,10 +70,6 @@ public class User {
       return car;
    }
 
-   public void setCar(Car car) {
-      this.car = car;
-   }
-
    public void setEmail(String email) {
       this.email = email;
    }
